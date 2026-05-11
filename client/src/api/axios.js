@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://ems-backend-bta4.onrender.com"
+    baseURL: "https://ems-backend-bta4.onrender.com/api"
 })
 
 // Attach Auth token to all network requests
