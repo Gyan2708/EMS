@@ -1,16 +1,18 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://ems-backend-bta4.onrender.com/api"
-})
+  baseURL: "https://ems-backend-bta4.onrender.com/api"
+});
 
 // Attach Auth token to all network requests
-api.interceptors.request.use((config)=>{
-    const token = localStorage.getItem("token")
-    if(token){
-        config.headers.Authorization = `Bearer ${token}`
-    }
-    return config;
-})
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
 
-export default api
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
+
+export default api;
